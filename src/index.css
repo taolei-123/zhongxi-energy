@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   主题变量（深浅主题由 ThemeContext 控制，默认深主题）
+   ============================================================ */
+:root,
+.dark {
+  --color-bg: #0b1020;
+  --color-surface: #111827;
+  --color-surface-light: #1f2937;
+  --color-brand: #22d3ee;
+  --color-brand-deep: #0369a1;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+}
+
+/* 浅色主题（P2 预留切换入口，仅 css 变量生效，页面结构不变） */
+.theme-light {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-light: #f1f5f9;
+  --color-brand: #0369a1;
+  --color-brand-deep: #0e7490;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   品牌渐变文字 + 轻微 glow（区块标题 / hero 主标题）
+   ============================================================ */
+@layer components {
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+  }
+
+  /* 渐变按钮（.btn-primary） */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-brand-700/20 transition hover:opacity-90 active:scale-[0.98];
+  }
+
+  /* 玻璃拟态卡片（半透明背景 + 细边框 + backdrop-blur） */
+  .card-surface {
+    @apply rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl shadow-black/30 backdrop-blur-md;
+  }
+}
+
+/* ============================================================
+   首页 hero 动画背景（极光 blob + 细网格 overlay）
+   约束：仅在 hero 容器（relative overflow-hidden）内使用，避免横向滚动。
+   ============================================================ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg::before,
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.hero-bg::before {
+  width: 22rem;
+  height: 22rem;
+  top: -6rem;
+  left: -5rem;
+  background: radial-gradient(circle at 30% 30%, #22d3ee, transparent 70%);
+  animation: float-blob 18s ease-in-out infinite;
+}
+
+.hero-bg::after {
+  width: 18rem;
+  height: 18rem;
+  right: -5rem;
+  bottom: -6rem;
+  background: radial-gradient(circle at 70% 70%, #0369a1, transparent 70%);
+  animation: float-blob 22s ease-in-out infinite reverse;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@keyframes float-blob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, -8%) scale(1.18);
+  }
+  66% {
+    transform: translate(-5%, 6%) scale(0.92);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* ============================================================
+   进场动画（Reveal 组件使用，纯 CSS，无第三方依赖）
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 尊重用户的减少动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-bg::before,
+  .hero-bg::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor User
+    participant Router as HashRouter
+    participant App as App(Routes)
+    participant Layout
+    participant Nav as NavBar
+    participant Foot as Footer
+    participant Page as BusinessDetail
+    participant C as content.js
+    participant PH as Placeholder
+
+    User->>Router: 访问 #/business/storage
+    Router->>App: 匹配路由 /business/:id
+    App->>Layout: 渲染 <Layout>
+    Layout->>Nav: 渲染顶部
+    Nav->>C: 读取 site.name/logo/slogan
+    C-->>Nav: 返回站点信息
+    Layout->>Foot: 渲染底部
+    Foot->>C: 读取 contact
+    C-->>Foot: 返回联系方式
+    App->>Page: 渲染页面(id=storage)
+    Page->>C: 按 id 查找 business
+    C-->>Page: 返回 business 数据
+    Page->>PH: 渲染 cover/icon(占位)
+    Page-->>Layout: 返回页面 JSX(详情+优势)
+    Layout-->>Router: 完整页面
+    Router-->>User: 渲染展示

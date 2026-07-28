@@ -1,0 +1,72 @@
+classDiagram
+    direction LR
+    class Content {
+        +Site site
+        +Company company
+        +Business[] businesses
+        +Case[] cases
+        +Contact contact
+    }
+    class Site { +string name +string slogan +string logo +string icp }
+    class Company { +string title +string[] profile +Metric[] metrics }
+    class Metric { +string label +string value +string unit }
+    class Business {
+        +string id
+        +string name
+        +string icon
+        +string summary
+        +string cover
+        +string[] detail
+        +string[] advantages
+        +string[] scenes
+    }
+    class Case {
+        +string id
+        +string title
+        +string cover
+        +string summary
+        +string[] gallery
+        +Section[] sections
+    }
+    class Section { +string type +string content +string src +string caption }
+    class Contact { +string phone +string email +string address +string mapPlaceholder }
+
+    Content *-- Site
+    Content *-- Company
+    Content *-- Business
+    Content *-- Case
+    Content *-- Contact
+    Company *-- Metric
+    Case *-- Section
+
+    class Layout { +children +render() JSX }
+    class NavBar { +render() JSX }
+    class Footer { +render() JSX }
+    class MenuGrid { +render() JSX }
+    class BusinessCard { +business +render() JSX }
+    class CaseCard { +caseItem +render() JSX }
+    class Placeholder { +label +render() JSX }
+    class Seo { +title +render() void }
+    class ScrollToTop { +useEffect() void }
+
+    Layout ..> NavBar : 组合
+    Layout ..> Footer : 组合
+    NavBar ..> Content : 读取site
+    Footer ..> Content : 读取contact
+    MenuGrid ..> Content : 读取businesses
+    BusinessCard ..> Placeholder : 使用
+    CaseCard ..> Placeholder : 使用
+
+    class Page { <<interface>> +render() JSX }
+    Page <|-- Home
+    Page <|-- About
+    Page <|-- BusinessList
+    Page <|-- BusinessDetail
+    Page <|-- CaseList
+    Page <|-- CaseDetail
+    Page <|-- Contact
+
+    BusinessList ..> Content : 读取列表
+    BusinessDetail ..> Content : 按id读取
+    CaseList ..> Content : 读取列表
+    CaseDetail ..> Content : 按id读取
