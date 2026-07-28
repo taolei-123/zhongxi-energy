@@ -48,7 +48,7 @@ export default function Seo() {
       ['og:type', 'website'],
   ['og:title', route?.meta?.ogTitle || company.name],
   ['og:description', route?.meta?.ogDescription || company.brief],
-      ['og:image', route?.meta?.ogImage || `${window.location.origin}/assets/og-cover.jpg`],
+      ['og:image', route?.meta?.ogImage || `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/assets/og-cover.jpg`],
       ['og:url', `${window.location.origin}${pathname}`],
       ['wechat-business', 'true'],
     ]

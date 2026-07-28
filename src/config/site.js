@@ -12,8 +12,8 @@ const site = {
   },
   // 容器最大宽度（与 tailwind maxWidth.container 对齐）
   containerMaxWidth: '48rem',
-  // 统一占位图（放置于 public/assets，以根路径引用）
-  placeholder: '/assets/placeholder.svg',
+  // 统一占位图（放置于 public/assets，以相对路径引用，兼容子路径部署）
+  placeholder: './assets/placeholder.svg',
 }
 
 export default site

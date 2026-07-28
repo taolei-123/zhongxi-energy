@@ -3,14 +3,14 @@
 // 所有业务文案、联系方式、图片路径集中在此文件。
 // 运营改内容只需修改本文件，无需改动任何页面/组件。
 // 图片字段统一使用资源路径字符串，真实素材放置于 public/assets，
-// 以根路径 /assets/xxx 引用（Vite public 目录规则）。
+// 以相对路径 ./assets/xxx 引用（兼容 GitHub Pages 等子路径部署，Vite public 目录规则）。
 // ============================================================
 
 const content = {
   company: {
     name: '郑州中熙能源股份有限公司',
     slogan: '光伏 · 储能 · 源网荷储 · 虚拟电厂',
-    logoPath: '/assets/logo.png', // 真实品牌 LOGO
+    logoPath: './assets/logo.png', // 真实品牌 LOGO
     brief: '光储电站一站式解决方案',
     intro: [
       '郑州中熙能源股份有限公司成立于2007年，位于郑州市高新技术开发区。',
@@ -45,9 +45,9 @@ const content = {
     {
       id: 'photovoltaic',
       name: '工商业光伏电站',
-      icon: '/assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
+      icon: './assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
       summary: '为工商业屋顶与园区提供光伏电站投资、建设与运维一体化服务。',
-      heroImage: '/assets/biz-photovoltaic.jpg',
+      heroImage: './assets/biz-photovoltaic.jpg',
       paragraphs: [
         '针对工商业屋顶、车棚及闲置地面，中熙能源提供光伏电站的勘察设计、EPC 建设、并网验收与长期运维全流程服务，帮助企业在不占用额外土地的情况下盘活存量资源。',
         '通过精细化排布与智能运维平台，电站可稳定输出绿色电力，显著降低企业用电成本，并提升企业 ESG 与绿色用能形象。',
@@ -61,9 +61,9 @@ const content = {
     {
       id: 'storage',
       name: '储能系统',
-      icon: '/assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
+      icon: './assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
       summary: '提供用户侧储能、工商业储能的集成方案与能量管理。',
-      heroImage: '/assets/biz-storage.jpg',
+      heroImage: './assets/biz-storage.jpg',
       paragraphs: [
         '面向峰谷价差明显、用电负荷波动大的工商业场景，中熙能源提供电池储能系统的集成设计、安全部署与能量管理系统（EMS），实现削峰填谷与需量管理。',
         '储能系统可与光伏协同构成光储一体方案，在提升自发自用率的同时增强供电可靠性，为企业带来可量化的电费优化收益。',
@@ -77,9 +77,9 @@ const content = {
     {
       id: 'source-grid-load-storage',
       name: '源网荷储',
-      icon: '/assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
+      icon: './assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
       summary: '构建园区源网荷储一体化，实现能源本地协同与高效利用。',
-      heroImage: '/assets/biz-vpp.jpg',
+      heroImage: './assets/biz-vpp.jpg',
       paragraphs: [
         '源网荷储一体化以园区为单元，将分布式光伏、储能、负荷与配电网有机协同，通过统一调度平台实现能源的就地平衡与高效利用。',
         '中熙能源为园区客户提供规划、建设到运营的整体方案，提升新能源消纳能力，降低对外部电网的依赖，增强园区能源韧性与经济性。',
@@ -93,9 +93,9 @@ const content = {
     {
       id: 'vpp',
       name: '虚拟电厂',
-      icon: '/assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
+      icon: './assets/placeholder.svg', // 待替换（兜底图，优先使用 BusinessIcon 内联 SVG）
       summary: '聚合分布式资源参与电网互动与电力市场辅助服务。',
-      heroImage: '/assets/biz-source-grid.jpg',
+      heroImage: './assets/biz-source-grid.jpg',
       paragraphs: [
         '虚拟电厂（VPP）通过软件平台将分散的光伏、储能、可调负荷等资源整合为可被电网统一调度的「云端电厂」，参与需求响应与电力辅助服务。',
         '中熙能源提供资源聚合、预测优化与市场化运营能力，帮助客户将闲置的调节能力转化为持续收益，助力新型电力系统建设。',
@@ -113,8 +113,8 @@ const content = {
     {
       id: 'c1',
       title: '郑州市人民政府469.7KW光伏项目',
-      cover: '/assets/case-gov-469kw.jpg',
-      images: ['/assets/case-gov-469kw.jpg'],
+      cover: './assets/case-gov-469kw.jpg',
+      images: ['./assets/case-gov-469kw.jpg'],
       summary:
         '为提升公共机构绿色清洁能源供给量，郑州市政府在屋顶建设总装机容量为469.7KW的光伏电站，预计年均发电量约50万kWh，可实现年均减少二氧化碳排放量175吨，节约标准煤150吨。',
       blocks: [
@@ -123,7 +123,7 @@ const content = {
           value:
             '该项目位于郑州市人民政府办公楼屋顶，充分利用公共机构屋顶资源，采用高效单晶硅光伏组件，结合智能逆变系统，实现清洁电力的自发自用、余电上网模式。',
         },
-        { type: 'image', value: '/assets/case-gov-469kw.jpg' },
+        { type: 'image', value: './assets/case-gov-469kw.jpg' },
         {
           type: 'text',
           value:
@@ -134,8 +134,8 @@ const content = {
     {
       id: 'c2',
       title: '鸿晟新材料15MW源网荷储一体化项目',
-      cover: '/assets/case-hongsheng-15mw.jpg',
-      images: ['/assets/case-hongsheng-15mw.jpg'],
+      cover: './assets/case-hongsheng-15mw.jpg',
+      images: ['./assets/case-hongsheng-15mw.jpg'],
       summary:
         '鸿晟新材料15MW分布式光伏电站由中熙能源设计、供货、建设及运维全方面服务，在节能减排的同时为企业带来经济效益，已发电量439万度，减少二氧化碳排放2085吨，为企业节省电费290万元。',
       blocks: [
@@ -144,7 +144,7 @@ const content = {
           value:
             '本项目为鸿晟新材料科技有限公司提供从设计、设备供货到施工建设及后期运维的一站式能源解决方案。项目采用\'源网荷储\'一体化设计理念，实现光伏发电与储能系统的智能协同。',
         },
-        { type: 'image', value: '/assets/case-hongsheng-15mw.jpg' },
+        { type: 'image', value: './assets/case-hongsheng-15mw.jpg' },
         {
           type: 'text',
           value:
@@ -155,8 +155,8 @@ const content = {
     {
       id: 'c3',
       title: '明晟新材料11.62MW光伏项目',
-      cover: '/assets/case-mingsheng-11.62mw.jpg',
-      images: ['/assets/case-mingsheng-11.62mw.jpg'],
+      cover: './assets/case-mingsheng-11.62mw.jpg',
+      images: ['./assets/case-mingsheng-11.62mw.jpg'],
       summary:
         '河南明晟新材料科技有限公司是上市公司明泰铝业的全资子公司，中熙能源设计、供货及全过程建设，总装机容量为11.62MW，已发电量3627万度，减少二氧化碳排放29734吨，为企业节省电费3166万元。',
       blocks: [
@@ -165,7 +165,7 @@ const content = {
           value:
             '河南明晟新材料科技有限公司为上市公司明泰铝业全资子公司。中熙能源为其提供光伏电站的设计、设备及全过程建设服务，打造企业级绿色能源标杆项目。',
         },
-        { type: 'image', value: '/assets/case-mingsheng-11.62mw.jpg' },
+        { type: 'image', value: './assets/case-mingsheng-11.62mw.jpg' },
         {
           type: 'text',
           value:
@@ -176,8 +176,8 @@ const content = {
     {
       id: 'c4',
       title: '郑州众智科技股份有限公司619.23KW光伏发电项目',
-      cover: '/assets/case-zhongzhi-619kw.jpg',
-      images: ['/assets/case-zhongzhi-619kw.jpg'],
+      cover: './assets/case-zhongzhi-619kw.jpg',
+      images: ['./assets/case-zhongzhi-619kw.jpg'],
       summary:
         '由上市公司众智科技自持自投的光伏电站总规模为619.23KW，采用"自发自用，余电上网"的模式，已累计发电量124万度，减少二氧化碳排放589吨，为业主带来收益446万元，实现了经济效益和环境效益的双赢。',
       blocks: [
@@ -186,7 +186,7 @@ const content = {
           value:
             '郑州众智科技股份有限公司为上市公司，本项目由企业自持自投，总装机容量619.23KW。采用"自发自用，余电上网"模式，充分利用厂房屋顶资源建设分布式光伏电站。',
         },
-        { type: 'image', value: '/assets/case-zhongzhi-619kw.jpg' },
+        { type: 'image', value: './assets/case-zhongzhi-619kw.jpg' },
         {
           type: 'text',
           value:
@@ -197,8 +197,8 @@ const content = {
     {
       id: 'c5',
       title: '新开普电子股份有限公司1MW光伏发电项目',
-      cover: '/assets/case-xinkaipu-1mw.jpg',
-      images: ['/assets/case-xinkaipu-1mw.jpg'],
+      cover: './assets/case-xinkaipu-1mw.jpg',
+      images: ['./assets/case-xinkaipu-1mw.jpg'],
       summary:
         '本项目采用"自发自用，余电上网"的模式，在满足企业用电的同时把多余电量并入电网赚取收益，预计年均电量106万度，减少二氧化碳排放868吨，为业主节省电费74万元。',
       blocks: [
@@ -207,7 +207,7 @@ const content = {
           value:
             '新开普电子股份有限公司为国内领先的智慧校园解决方案提供商。本项目在其厂房屋顶建设1MW分布式光伏电站，采用"自发自用，余电上网"模式，在满足企业自身用电需求的同时将富余电量并入电网获取收益。',
         },
-        { type: 'image', value: '/assets/case-xinkaipu-1mw.jpg' },
+        { type: 'image', value: './assets/case-xinkaipu-1mw.jpg' },
         {
           type: 'text',
           value:
@@ -218,8 +218,8 @@ const content = {
     {
       id: 'c6',
       title: '信阳市德隆超硬材料3MW光伏发电项目',
-      cover: '/assets/case-delong-3mw.jpg',
-      images: ['/assets/case-delong-3mw.jpg'],
+      cover: './assets/case-delong-3mw.jpg',
+      images: ['./assets/case-delong-3mw.jpg'],
       summary:
         '由信阳市德隆超硬材料有限公司自持自投的光伏电站总规模为3MW，采用"自发自用，余电上网"的模式，已发电量137万度，减少二氧化碳排放656吨，为业主节省电费91万元。',
       blocks: [
@@ -228,7 +228,7 @@ const content = {
           value:
             '信阳市德隆超硬材料有限公司专注于超硬材料研发与生产。本项目由企业自持自投，总规模达3MW，充分利用超大面积厂房屋顶资源建设高效率光伏电站。',
         },
-        { type: 'image', value: '/assets/case-delong-3mw.jpg' },
+        { type: 'image', value: './assets/case-delong-3mw.jpg' },
         {
           type: 'text',
           value:
@@ -239,8 +239,8 @@ const content = {
     {
       id: 'c7',
       title: '滑县道口画宝刚烧鸡2MW光伏发电项目',
-      cover: '/assets/case-huaxian-daokou-2mw.jpg',
-      images: ['/assets/case-huaxian-daokou-2mw.jpg'],
+      cover: './assets/case-huaxian-daokou-2mw.jpg',
+      images: ['./assets/case-huaxian-daokou-2mw.jpg'],
       summary:
         '本项目采用"自发自用，余电上网"的模式，在满足企业用电的同时把多余电量并入电网赚取收益，预计每年电量213万度，减少二氧化碳排放1737吨，为业主节省电费150万元。',
       blocks: [
@@ -249,7 +249,7 @@ const content = {
           value:
             '滑县道口画宝刚烧鸡为当地知名食品加工企业。本项目在其厂房及附属建筑屋顶建设2MW分布式光伏电站，采用"自发自用，余电上网"模式，将清洁能源与传统制造业深度融合。',
         },
-        { type: 'image', value: '/assets/case-huaxian-daokou-2mw.jpg' },
+        { type: 'image', value: './assets/case-huaxian-daokou-2mw.jpg' },
         {
           type: 'text',
           value:
@@ -260,8 +260,8 @@ const content = {
     {
       id: 'c8',
       title: '河南鑫泰钙业BIPV项目',
-      cover: '/assets/case-xintai-bipv-1mw.jpg',
-      images: ['/assets/case-xintai-bipv-1mw.jpg'],
+      cover: './assets/case-xintai-bipv-1mw.jpg',
+      images: ['./assets/case-xintai-bipv-1mw.jpg'],
       summary:
         '本项目采用光伏建筑一体化(BIPV)设计，光伏组件替代传统屋顶，节省成本，实用美观，装机容量1MW，预计年均发电量106万度，每年可节省电费74万元。',
       blocks: [
@@ -270,7 +270,7 @@ const content = {
           value:
             '河南鑫泰钙业有限公司采用光伏建筑一体化（BIPV）设计方案，光伏组件直接替代传统屋顶建材，既实现发电功能又充当建筑围护结构，一举两得。',
         },
-        { type: 'image', value: '/assets/case-xintai-bipv-1mw.jpg' },
+        { type: 'image', value: './assets/case-xintai-bipv-1mw.jpg' },
         {
           type: 'text',
           value:
@@ -281,8 +281,8 @@ const content = {
     {
       id: 'c9',
       title: '2.62MW光储充项目',
-      cover: '/assets/case-guangchuchong-2.62mw.jpg',
-      images: ['/assets/case-guangchuchong-2.62mw.jpg'],
+      cover: './assets/case-guangchuchong-2.62mw.jpg',
+      images: ['./assets/case-guangchuchong-2.62mw.jpg'],
       summary:
         '该公司利用厂区内空闲区域建设光伏车棚，不仅解决了员工停车充电问题，还能利用光伏电站带来经济效益，本车棚建站面积11000㎡，平均年发电量268万度，减少二氧化碳排放2183吨，每年预计为业主节省电费187万元。',
       blocks: [
@@ -291,7 +291,7 @@ const content = {
           value:
             '本项目创新性地将光伏发电、储能系统与电动汽车充电功能集成于一体，利用厂区内空闲区域建设光储充一体化车棚。车棚顶部铺设光伏组件发电，配套储能系统削峰填谷，同时提供新能源汽车充电服务。',
         },
-        { type: 'image', value: '/assets/case-guangchuchong-2.62mw.jpg' },
+        { type: 'image', value: './assets/case-guangchuchong-2.62mw.jpg' },
         {
           type: 'text',
           value:
@@ -302,8 +302,8 @@ const content = {
     {
       id: 'c10',
       title: '河南空天新材料源网荷储一体化项目',
-      cover: '/assets/case-kongtian-2.2mw.jpg',
-      images: ['/assets/case-kongtian-2.2mw.jpg'],
+      cover: './assets/case-kongtian-2.2mw.jpg',
+      images: ['./assets/case-kongtian-2.2mw.jpg'],
       summary:
         '河南空天新材料研究院有限公司源网荷储一体化项目，光伏装机容量2.2MW，储能系统容量2088kWh，光伏年均发电量约234万度，预计每年节省电费164万元。',
       blocks: [
@@ -312,7 +312,7 @@ const content = {
           value:
             '河南空天新材料研究院有限公司源网荷储一体化项目，将分布式光伏发电、电化学储能系统与企业用电负荷进行统一协调优化。光伏装机容量2.2MW，配置2088kWh储能系统，通过智能能量管理系统实现源网荷储的高效协同。',
         },
-        { type: 'image', value: '/assets/case-kongtian-2.2mw.jpg' },
+        { type: 'image', value: './assets/case-kongtian-2.2mw.jpg' },
         {
           type: 'text',
           value:
@@ -323,8 +323,8 @@ const content = {
     {
       id: 'c11',
       title: '河南义瑞新材料清扫机器人项目',
-      cover: '/assets/case-yirui-4.7mw.jpg',
-      images: ['/assets/case-yirui-4.7mw.jpg'],
+      cover: './assets/case-yirui-4.7mw.jpg',
+      images: ['./assets/case-yirui-4.7mw.jpg'],
       summary:
         '河南义瑞新材料科技有限公司利用屋顶面积建设4.7MW光伏电站，共投入25台智能光伏清洁机器人，不仅节省了人工清洗成本，还大大提高了清洁效率，清洁后的电站预计能提升发电量15%，为业主带来更高的经济效益。',
       blocks: [
@@ -333,7 +333,7 @@ const content = {
           value:
             '河南义瑞新材料科技有限公司充分利用厂房屋顶资源建设4.7MW大型光伏电站，并创新性地引入25台智能光伏清洁机器人进行自动化运维。机器人按设定路线自动清扫光伏组件表面灰尘与杂物，保持组件高效透光率。',
         },
-        { type: 'image', value: '/assets/case-yirui-4.7mw.jpg' },
+        { type: 'image', value: './assets/case-yirui-4.7mw.jpg' },
         {
           type: 'text',
           value:
@@ -348,8 +348,8 @@ const content = {
     email: 'info@tengipower.com',
     website: 'www.tengipower.com',
     address: '郑州市高新技术开发区金梭路28号',
-    mapPlaceholder: '/assets/placeholder.svg', // 占位（Contact 已接入真实高德地图 iframe）
-    wechatQr: '/assets/wechat-qr.jpg', // 真实公众号二维码
+    mapPlaceholder: './assets/placeholder.svg', // 占位（Contact 已接入真实高德地图 iframe）
+    wechatQr: './assets/wechat-qr.jpg', // 真实公众号二维码
     wechatNote: '扫码关注官方公众号',
   },
 
@@ -367,56 +367,56 @@ const content = {
     {
       id: 'h1',
       title: '营业执照',
-      image: '/assets/honor-biz-license.jpg',
+      image: './assets/honor-biz-license.jpg',
       description:
         '郑州中熙能源股份有限公司营业执照副本，统一社会信用代码 91410100799192081K，注册资本壹仟零伍万圆整，成立日期2007年03月26日。经营范围涵盖太阳能光伏组件、LED灯具、储能系统等研发生产销售及电力设施承装承修承试。',
     },
     {
       id: 'h2',
       title: '国家高新技术企业',
-      image: '/assets/honor-hightech.jpg',
+      image: './assets/honor-hightech.jpg',
       description:
         '国家高新技术企业证书，证书编号 GR202441001912，发证时间 2024年11月21日，有效期三年。由河南省科学技术厅、河南省财政厅、国家税务总局河南省税务局联合批准。',
     },
     {
       id: 'h3',
       title: '电力设施许可证',
-      image: '/assets/honor-power-license.png',
+      image: './assets/honor-power-license.png',
       description:
         '承装(修、试)电力设施许可证，许可编号 5-3-00161-2024。许可类别和等级：承装类四级、承修类四级、承试类四级。有效期自2024年04月01日至2030年03月31日。',
     },
     {
       id: 'h4',
       title: '建筑企业资质',
-      image: '/assets/honor-construction.jpg',
+      image: './assets/honor-construction.jpg',
       description:
         '建筑业企业资质证书（副本），证书编号 D341053582，注册资本1001万元人民币。资质类别及等级：电力工程施工总承包叁级、城市及道路照明工程专业承包贰级、施工劳务不分等级。有效期至2029年01月02日。',
     },
     {
       id: 'h5',
       title: '华为智能光伏合作伙伴',
-      image: '/assets/honor-huawei.jpg',
+      image: './assets/honor-huawei.jpg',
       description:
         '华为智能光伏中原区卓越合作伙伴奖，授予郑州中熙能源股份有限公司，表彰其在智能光伏领域的卓越贡献与深度合作。华为技术有限公司2019年5月颁发。',
     },
     {
       id: 'h6',
       title: '职业健康安全管理体系认证',
-      image: '/assets/honor-ohsas.jpg',
+      image: './assets/honor-ohsas.jpg',
       description:
         '职业健康安全管理体系认证证书，符合 GB/T 45001-2020/ISO 45001:2018 标准。适用于太阳能光伏系统的设计、健康安全管理系统设备、储能管控系统设备等产品。由中鉴认证有限责任公司颁发。',
     },
     {
       id: 'h7',
       title: '质量管理体系认证',
-      image: '/assets/honor-iso9001.jpg',
+      image: './assets/honor-iso9001.jpg',
       description:
         '质量管理体系认证证书，符合 GB/T 19001-2016/ISO9001:2015 标准。适用于太阳能光伏系统的设计、储能管控系统设备等产品。由中鉴认证有限责任公司颁发，IAF/CNAS国际互认。',
     },
     {
       id: 'h8',
       title: '环境管理体系认证',
-      image: '/assets/honor-iso14001.jpg',
+      image: './assets/honor-iso14001.jpg',
       description:
         '环境管理体系认证证书，符合 GB/T 24001-2016/ISO14001:2015 标准。适用于太阳能光伏系统的设计、环境管理系统设备等产品。由中鉴认证有限责任公司颁发，IAF/CNAS国际互认。',
     },
